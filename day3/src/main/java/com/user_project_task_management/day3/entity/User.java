@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+import java.util.HashSet;
+import java.util.Set;
+
 
 @Entity
 @Table(name = "UserTable")
@@ -42,6 +45,9 @@ public class User {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+    @ManyToMany(mappedBy = "listOfUsers")
+    private Set<Project> listOfProjects = new HashSet<>();
 
 
 }

@@ -8,10 +8,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.stream.Collectors;
 
 @ControllerAdvice
+//@RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(UserNameExistsException.class)
@@ -85,6 +87,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<ApiError>userNotFoundException(UserNotFoundException pe,HttpServletRequest request)
+    {
+        ApiError apiError = new ApiError();
+        apiError.setResponseStatusCode(HttpStatus.NOT_FOUND.value());
+        apiError.setResponseErrorMessage(pe.getMessage());
+        apiError.setApiURI(request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiError);
+    }
+
+    @ExceptionHandler(ProjectNotFoundException.class)
+    public ResponseEntity<ApiError>projectNotFoundException(ProjectNotFoundException pe,HttpServletRequest request)
     {
         ApiError apiError = new ApiError();
         apiError.setResponseStatusCode(HttpStatus.NOT_FOUND.value());
